@@ -1457,7 +1457,11 @@ runs:
         cd "$COMMON_KERNEL_FOLDER"
 
         chmod +x "$KERNEL_PATCHES_FOLDER/common/usbadb-gate/patches/apply.sh"
-        "$KERNEL_PATCHES_FOLDER/common/usbadb-gate/patches/apply.sh" "$COMMON_KERNEL_FOLDER" "$KSUN_FOLDER"
+        if [ "${{ inputs.ksu_type }}" = "KSUN" ]; then
+          "$KERNEL_PATCHES_FOLDER/common/usbadb-gate/patches/apply.sh" "$COMMON_KERNEL_FOLDER" "$KSUN_FOLDER"
+        else
+          "$KERNEL_PATCHES_FOLDER/common/usbadb-gate/patches/apply.sh" "$COMMON_KERNEL_FOLDER"
+        fi
 
         cat >> "$COMMON_KERNEL_FOLDER/arch/arm64/configs/gki_defconfig" <<EOF
         CONFIG_USBADB_GATE=y
